@@ -61,7 +61,8 @@ class Solution {
             indices.computeIfAbsent(ultPar,k->new ArrayList<>()).add(i);
         }
 
-        char[] arr = s.toCharArray();
+        // char[] arr = s.toCharArray();
+        StringBuilder res = new StringBuilder(s);
 
         for(int root:chars.keySet()){
             List<Character>ch = chars.get(root);
@@ -71,10 +72,12 @@ class Solution {
             Collections.sort(idx);
 
             for(int i=0;i<ch.size();i++){
-                arr[idx.get(i)]=ch.get(i);
+                // arr[idx.get(i)]=ch.get(i);
+                // arr.set(idx.get(i),ch.get(i));
+                res.setCharAt(idx.get(i),ch.get(i));
             }
         }
 
-        return new String(arr);
+        return res.toString();
     }
 }
